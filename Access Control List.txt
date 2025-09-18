@@ -1,0 +1,190 @@
+Router>
+Router>enable
+Router#config t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#interface fastEthernet 0/0
+Router(config-if)#ip address 1.1.1.2 255.0.0.0
+Router(config-if)#no shutdown
+
+Router(config-if)#
+%LINK-5-CHANGED: Interface FastEthernet0/0, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to up
+
+Router(config-if)#exit
+Router(config)#hostname R-2
+R-2(config)#line vty 0 4
+R-2(config-line)#password 123
+R-2(config-line)#login
+R-2(config-line)#exit
+R-2(config)#^Z
+R-2#
+
+R-2#config t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R-2(config)#enable password 456
+
+R-2#telnet 1.1.1.2
+Trying 1.1.1.2 ...Open
+
+
+User Access Verification
+
+Password: 
+R-2>enable
+Password: 
+
+R-2>telnet 1.1.1.1
+Trying 1.1.1.1 ...Open
+
+
+User Access Verification
+
+Password: 
+
+R-2#show access-list
+R-2#config t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R-2(config)#access-list ?
+  <1-99>     IP standard access list
+  <100-199>  IP extended access list
+R-2(config)#access-list 5 ?
+  deny    Specify packets to reject
+  permit  Specify packets to forward
+  remark  Access list entry comment
+R-2(config)#access-list 5 deny 200.1.1.2
+R-2(config)#access-list 5 deny 200.1.1.2 ?
+  A.B.C.D  Wildcard bits
+  <cr>
+R-2(config)#access-list 5 deny 200.1.1.2 0.0.0.0
+R-2(config)#^Z
+R-2#
+%SYS-5-CONFIG_I: Configured from console by console
+
+R-2#show access-list
+Standard IP access list 5
+    10 deny host 200.1.1.2
+
+R-2#config t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R-2(config)#interface fastEthernet 0/0
+R-2(config-if)#ip access-group 5?
+<1-199>  WORD  
+R-2(config-if)#ip access-group 5 ?
+  in   inbound packets
+  out  outbound packets
+R-2(config-if)#ip access-group 5 in
+R-2(config-if)#exit
+R-2(config)#access-list 5 deny 200.1.1.2 0.0.0.0
+R-2(config)#access-list 5 permit any
+R-2(config)#^Z
+R-2#
+%SYS-5-CONFIG_I: Configured from console by console
+
+R-2#show access-list
+Standard IP access list 5
+    10 deny host 200.1.1.2 (2 match(es))
+    20 permit any
+-------------------------------------------------------------
+C:\>ping 200.1.1.100
+
+Pinging 200.1.1.100 with 32 bytes of data:
+
+Reply from 200.1.1.100: bytes=32 time<1ms TTL=255
+Reply from 200.1.1.100: bytes=32 time<1ms TTL=255
+Reply from 200.1.1.100: bytes=32 time<1ms TTL=255
+Reply from 200.1.1.100: bytes=32 time<1ms TTL=255
+
+Ping statistics for 200.1.1.100:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\>ping 1.1.1.1
+
+Pinging 1.1.1.1 with 32 bytes of data:
+
+Reply from 1.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 1.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 1.1.1.1: bytes=32 time<1ms TTL=255
+Reply from 1.1.1.1: bytes=32 time<1ms TTL=255
+
+Ping statistics for 1.1.1.1:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+-------------------------------------------------------------
+Router>enable
+Router#config t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#interface fastEthernet 0/1
+Router(config-if)#ip address 200.1.1.100 255.255.255.0
+Router(config-if)#no shutdown
+
+Router(config-if)#
+%LINK-5-CHANGED: Interface FastEthernet0/1, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/1, changed state to up
+
+Router(config-if)#exit
+Router(config)#interface fastEthernet 0/0
+Router(config-if)#ip address 1.1.1.1 255.0.0.0
+Router(config-if)#no shutdown
+
+Router(config-if)#
+%LINK-5-CHANGED: Interface FastEthernet0/0, changed state to up
+
+Router(config-if)#exit
+Router(config)#
+%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/0, changed state to up
+
+Router(config)#hostname R-1
+
+R-1#telnet 1.1.1.2
+Trying 1.1.1.2 ...Open
+
+
+User Access Verification
+
+Password: 
+
+R-1#config t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R-1(config)#line vty 0 4
+R-1(config-line)#password 123
+R-1(config-line)#login
+R-1(config-line)#^Z
+R-1#
+%SYS-5-CONFIG_I: Configured from console by console
+
+R-1#config t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R-1(config)#interface fastEthernet 0/0
+R-1(config-if)#ip access-group 5 ?
+  in   inbound packets
+  out  outbound packets
+R-1(config-if)#ip access-group 5 in
+R-1(config-if)#exit
+R-1(config)#access-list 5 deny 200.1.1.1 0.0.0.0
+R-1(config)#access-list 5 permit any
+R-1(config)#^Z
+R-1#
+%SYS-5-CONFIG_I: Configured from console by console
+
+R-1#show access-list
+Standard IP access list 5
+    10 deny host 200.1.1.1
+    20 permit any
+
+R-1#config t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R-1(config)#access-list 5 deny 200.1.1.1 0.0.0.0
+R-1(config)#access-list 5 permit any
+R-1(config)#interface fastEthernet 0/0
+R-1(config-if)#ip access-group in
+% Incomplete command.
+R-1(config-if)#ip access-group 5 in
+R-1(config-if)#exit
+R-1(config)#
+-----------------------------------------------------------------------
